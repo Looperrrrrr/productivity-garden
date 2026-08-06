@@ -7,6 +7,39 @@
   align-items: stretch;
 }
 
+.app--garden {
+  max-width: 1100px;
+}
+
+.app__metas-toggle {
+  position: fixed;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 50;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(116, 198, 157, 0.25);
+  border-radius: 10px;
+  background: rgba(12, 36, 22, 0.65);
+  backdrop-filter: blur(8px);
+  color: rgba(232, 245, 233, 0.7);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.app__metas-toggle:hover {
+  color: #b7e4c7;
+  border-color: rgba(116, 198, 157, 0.5);
+  background: rgba(12, 36, 22, 0.85);
+}
+
+.app__metas-toggle:focus-visible {
+  outline: 2px solid rgba(116, 198, 157, 0.5);
+  outline-offset: 3px;
+}
+
 .app__nav-link {
   align-self: center;
   padding: 0.35rem 0.5rem;

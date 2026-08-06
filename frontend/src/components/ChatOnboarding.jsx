@@ -9,12 +9,22 @@ const RARITY_CLASS = {
   Epic: 'chat-onboarding__pill--epic',
 };
 
-export default function ChatOnboarding() {
+export default function ChatOnboarding({
+  onNextStep,
+  gardenData,
+  archiveAndClearPlan,
+}) {
   const [goal, setGoal] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [plan, setPlan] = useState(null);
-  const [submittedGoal, setSubmittedGoal] = useState('');
+  const [plan, setPlan] = useState(() => {
+    if (!gardenData) return null;
+    const { goal: _goal, ...rest } = gardenData;
+    return rest;
+  });
+  const [submittedGoal, setSubmittedGoal] = useState(
+    () => gardenData?.goal ?? ''
+  );
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -63,6 +73,7 @@ export default function ChatOnboarding() {
   }
 
   function handleReset() {
+    archiveAndClearPlan?.();
     setPlan(null);
     setSubmittedGoal('');
     setError(null);
@@ -193,6 +204,21 @@ export default function ChatOnboarding() {
           >
             Plantear otra meta
           </button>
+
+          {typeof onNextStep === 'function' && (
+            <button
+              type="button"
+              className="chat-onboarding__next"
+              onClick={() =>
+                onNextStep({
+                  ...plan,
+                  goal: submittedGoal,
+                })
+              }
+            >
+              Siguiente →
+            </button>
+          )}
         </div>
       )}
     </div>
