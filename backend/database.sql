@@ -1,0 +1,48 @@
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(100) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    total_points INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE goals (
+    id SERIAL PRIMARY KEY,
+    user_id INT REFERENCES users(id) ON DELETE CASCADE,
+    title VARCHAR(255) NOT NULL,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE subgoals (
+    id SERIAL PRIMARY KEY,
+    goal_id INT REFERENCES goals(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    is_completed BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE tasks (
+    id SERIAL PRIMARY KEY,
+    goal_id INT REFERENCES goals(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    is_planted BOOLEAN DEFAULT FALSE, -- Cambiará a TRUE al arrastrarla
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE user_plants (
+    id SERIAL PRIMARY KEY,
+    user_id INT REFERENCES users(id) ON DELETE CASCADE,
+    task_id INT REFERENCES tasks(id) ON DELETE SET NULL,
+    plant_name VARCHAR(100) NOT NULL,
+    rarity VARCHAR(50) NOT NULL,
+    planted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE vouchers (
+    id SERIAL PRIMARY KEY,
+    user_id INT REFERENCES users(id) ON DELETE CASCADE,
+    code VARCHAR(50) UNIQUE NOT NULL,
+    discount_desc VARCHAR(255) NOT NULL,
+    is_redeemed BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
